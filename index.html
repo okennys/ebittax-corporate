@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EbiTTax | Tax Intelligence & Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ebit: {
+                primary: '#319BC3',
+                highlight: '#A3DB57',
+                support: '#31A799',
+                dark: '#265874',
+                darker: '#0f172a',
+                light: '#F8FAFC',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            boxShadow: {
+              'premium': '0 4px 20px -2px rgba(49, 155, 195, 0.15)',
+              'premium-hover': '0 10px 25px -5px rgba(49, 155, 195, 0.25)',
+              'glow': '0 0 15px rgba(163, 219, 87, 0.3)',
+            },
+            animation: {
+              'blink': 'blink 1s step-end infinite',
+              'scan': 'scan 4s linear infinite',
+            },
+            keyframes: {
+              blink: {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0' },
+              },
+              scan: {
+                '0%': { transform: 'translateY(-100%)' },
+                '100%': { transform: 'translateY(100%)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Base Noise Filter SVG */
+      .bg-noise-base {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0.05;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      /* 
+         REFINED BACKGROUND: SMOOTH GRADIENT + NOISE 
+         No harsh bands. Uses radial blending for atmosphere.
+      */
+      .bg-tech-grain {
+        background-color: #0f172a; /* Deep Dark Base */
+        background-image: 
+          /* 1. Fine Noise Layer */
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E"),
+          
+          /* 2. Green Glow (Top Right / Ambient) - Subtle */
+          radial-gradient(circle at 90% 10%, rgba(163, 219, 87, 0.08) 0%, transparent 40%),
+          
+          /* 3. Blue Tech Glow (Bottom Left / Deep) */
+          radial-gradient(circle at 10% 90%, rgba(49, 155, 195, 0.15) 0%, transparent 50%),
+          
+          /* 4. Central/Main Gradient Body (Dark Blue to Darker) */
+          linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+          
+        background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+        background-size: 200px 200px, cover, cover, cover;
+        position: relative;
+      }
+
+      /* Tech Grid Background */
+      .bg-grid-pattern {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, rgba(49, 155, 195, 0.05) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(49, 155, 195, 0.05) 1px, transparent 1px);
+      }
+
+      .text-glow {
+        text-shadow: 0 0 20px rgba(163, 219, 87, 0.4);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-ebit-dark">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
